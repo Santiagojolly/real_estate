@@ -1,0 +1,8 @@
+node_modules
+dist
+.vscode
+.kiro
+.git
+.env
+playwright-report
+test-results

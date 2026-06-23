@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "supabase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--access-token",
+        "PUT_YOUR_TOKEN_IN_ENV_FILE"
+      ],
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

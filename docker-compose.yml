@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: lais-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/database:/app/database
+      - ./backend/chroma_db:/app/chroma_db
+    env_file:
+      - ./backend/.env
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+    networks:
+      - lais-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: lais-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - lais-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lais-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - lais-network
+
+networks:
+  lais-network:
+    driver: bridge
