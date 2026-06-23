@@ -1,0 +1,11 @@
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #f9fafb;
+}
+
+.app-bg__grain {
+  display: none;
+}

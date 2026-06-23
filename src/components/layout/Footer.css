@@ -1,0 +1,12 @@
+.footer{padding:48px 0 24px;border-top:1px solid var(--border);background:var(--bg-alt)}
+.footer__grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:32px}
+.footer__brand p{font-size:13px;color:var(--text-muted);margin-top:10px;line-height:1.6;max-width:240px}
+.footer__logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--text);letter-spacing:-0.02em}
+.footer__col h4{font-size:11px;font-weight:700;color:var(--text-light);margin-bottom:14px;text-transform:uppercase;letter-spacing:0.6px}
+.footer__col a{display:block;font-size:13px;color:var(--text-muted);margin-bottom:10px;transition:color .15s}
+.footer__col a:hover{color:var(--text)}
+.footer__bottom{display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid var(--border);font-size:11px;color:var(--text-light)}
+.footer__social{display:flex;gap:8px}
+.footer__social a{width:28px;height:28px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--text-muted);transition:var(--transition)}
+.footer__social a:hover{border-color:var(--border-hover);color:var(--text);box-shadow:var(--shadow-sm)}
+@media(max-width:768px){.footer__grid{grid-template-columns:1fr 1fr;gap:24px}.footer__bottom{flex-direction:column;gap:10px}}

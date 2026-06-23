@@ -1,0 +1,42 @@
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:#fff;border-bottom:1px solid #e5e7eb;transition:all .2s}
+.nav--scrolled,.nav--solid{box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.nav--auth{background:#fff}
+
+.nav__brand{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;color:var(--text);letter-spacing:-0.03em}
+.nav__center{display:flex;gap:2px}
+.nav__center a{font-size:13px;font-weight:500;color:var(--text-muted);transition:all .15s;padding:7px 12px;border-radius:8px}
+.nav__center a:hover{color:var(--text);background:var(--bg-alt)}
+.nav__center a.active{color:var(--text);background:var(--bg-alt);font-weight:600}
+.nav__right{display:flex;align-items:center;gap:6px}
+.nav__avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent-light),#FBBF24);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent-dark);cursor:pointer;transition:all .15s;border:2px solid var(--bg)}
+.nav__avatar:hover{transform:scale(1.1);box-shadow:0 0 0 3px var(--accent-glow)}
+.nav__logout{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-light);transition:all .15s}
+.nav__logout:hover{color:var(--red);background:var(--red-light)}
+
+/* Investor nav — PillNav integration */
+.nav__pill-wrap{flex:1;display:flex;justify-content:center}
+.nav__pill-wrap .pill-nav-container{position:relative;top:0}
+.nav__pill-wrap .pill-nav{--nav-h:36px;--pill-pad-x:16px}
+.nav__pill-wrap .pill-nav-items{background:#f3f4f6;border:1px solid #e5e7eb;border-radius:9999px}
+.nav__pill-wrap .pill{font-size:12.5px;font-weight:500;text-transform:none;letter-spacing:0;background:transparent;color:#6b7280}
+.nav__pill-wrap .pill:hover{color:#111827;background:#e5e7eb}
+.nav__pill-wrap .pill.is-active{background:#fff;color:#111827;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,0.08)}
+.nav__pill-wrap .pill.is-active::after{display:none}
+.nav__pill-wrap .pill-logo{display:none}
+
+/* Investor nav — segment control style (legacy, hidden) */
+.nav__investor{display:none}
+/* Legacy nav links — removed, using PillNav now */
+
+@media(max-width:1024px){.nav__pill-wrap .pill{--pill-pad-x:12px}.nav__pill-wrap .pill .pill-label{font-size:11px}}
+@media(max-width:768px){
+  .nav{padding:8px 14px}
+  .nav__center{display:none}
+  .nav__pill-wrap{position:fixed;bottom:0;left:0;right:0;top:auto;z-index:100;padding:8px 12px;background:#fff;border-top:1px solid #e5e7eb;box-shadow:0 -1px 3px rgba(0,0,0,0.04);justify-content:center}
+  .nav__pill-wrap .pill-nav-container{width:100%}
+  .nav__pill-wrap .pill-nav{width:100%;justify-content:center}
+  .nav__pill-wrap .pill-nav-items{width:100%;justify-content:center}
+  .nav__pill-wrap .pill-list{width:100%;justify-content:space-around}
+  .nav__pill-wrap .pill{--pill-pad-x:8px;font-size:10px}
+  .nav__pill-wrap .mobile-menu-button{display:none}
+}
